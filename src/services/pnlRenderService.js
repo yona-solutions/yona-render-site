@@ -437,8 +437,8 @@ function renderAccountRows(
     );
   });
   
-  // Skip rendering this account if it has no values
-  if (Math.abs(act + comparisonAct) < 0.0001) {
+  // Hide only when both actual and budget are zero in both periods.
+  if ([act, bud, comparisonAct, comparisonBud].every(value => Math.abs(value) < 0.0001)) {
     return html;
   }
   
